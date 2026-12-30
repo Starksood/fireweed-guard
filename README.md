@@ -36,6 +36,21 @@ pip install -e .
 fireweed-guard-mcp   # stdio JSON-RPC exposing `sieve_chunks`
 ```
 
+## Anti-Anchoring HITL Triage UI
+
+Zero-dependency localhost web UI (`127.0.0.1`) that **hides AI verdicts, confidence scores, and verifier names** until the analyst submits their own verdict — reducing rubber-stamping/anchoring bias and logging every decision to a SHA-256 hash-chained audit ledger (`triage_audit.jsonl`).
+
+```bash
+fireweed-guard-triage --demo
+# open http://127.0.0.1:8765
+```
+
+Or pass your own escalated `SieveResult` JSONL file:
+
+```bash
+fireweed-guard-triage --input escalated.jsonl --audit triage_audit.jsonl --port 8765
+```
+
 ## Test
 
 ```bash
@@ -44,8 +59,7 @@ pytest
 ```
 
 ## Designed to feed
-- **Anti-anchoring HITL triage UI** (consumes `needs_human_review` + raw `receipts` while hiding verifier verdicts until analyst decision)
-- **OpenCTI / MISP STIX 2.1 exporter** (consumes `clusters` multiplicity + `receipts`)
+- **OpenCTI / MISP STIX 2.1 exporter** (consumes `clusters` multiplicity + `receipts` + audit ledger)
 
 ## Limitations
 - `LexicalConflictVerifier` relies on explicit negation/refutation cues and degrades sharply outside debunk-style text — pair it with `SentenceNLIVerifier` or a `CallbackVerifier` LLM judge for real deployments.
