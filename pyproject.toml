@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fireweed-guard"
-version = "0.2.0"
-description = "Drop-in anti-poisoning middleware, MCP server, and blind-first HITL triage UI for RAG pipelines."
+version = "0.3.0"
+description = "Drop-in anti-poisoning middleware, MCP server, blind-first HITL triage UI, and OpenCTI/MISP STIX 2.1 exporter for RAG pipelines."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
@@ -20,6 +20,7 @@ dev = ["pytest>=8.0"]
 [project.scripts]
 fireweed-guard-mcp = "fireweed_guard.mcp_server:main"
 fireweed-guard-triage = "fireweed_guard.triage_ui:main"
+fireweed-guard-stix = "fireweed_guard.stix_export:main"
 
 [project.urls]
 Homepage = "https://github.com/Starksood/fireweed-guard"

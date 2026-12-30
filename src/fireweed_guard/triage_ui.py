@@ -386,6 +386,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Blind-first anti-anchoring HITL triage UI (localhost only)")
     parser.add_argument("--input", type=Path, help="JSONL file of SieveResult dicts")
     parser.add_argument("--audit", type=Path, default=Path("triage_audit.jsonl"), help="Output hash-chained audit JSONL")
+    parser.add_argument("--host", default="127.0.0.1", help="Bind address (default localhost only)")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--demo", action="store_true", help="Launch with 3 built-in escalated demo items")
     args = parser.parse_args()
@@ -396,8 +397,8 @@ def main() -> None:
         items = load_items_jsonl(args.input)
 
     store = TriageStore(items, args.audit)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(store))
-    print(f"fireweed-guard-triage running on http://127.0.0.1:{args.port} ({len(items)} items, audit={args.audit})")
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(store))
+    print(f"fireweed-guard-triage running on http://{args.host}:{args.port} ({len(items)} items, audit={args.audit})")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

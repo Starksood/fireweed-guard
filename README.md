@@ -51,6 +51,25 @@ Or pass your own escalated `SieveResult` JSONL file:
 fireweed-guard-triage --input escalated.jsonl --audit triage_audit.jsonl --port 8765
 ```
 
+## OpenCTI / MISP STIX 2.1 Exporter
+
+Export `SieveResult` outputs (plus optional `triage_audit.jsonl` blind-first human verdicts) into a validated **STIX 2.1 bundle** ready for **OpenCTI** or **MISP**, including DISARM `T0049` (Flooding the Information Space) mapping when mirror flooding is observed and zero dangling references:
+
+```bash
+fireweed-guard-stix --demo --output stix_bundle.json
+fireweed-guard-stix --input escalated.jsonl --audit triage_audit.jsonl --output stix_bundle.json
+```
+
+## Docker (GitHub Container Registry)
+
+Published automatically to `ghcr.io/starksood/fireweed-guard`:
+
+```bash
+docker run --rm -p 8765:8765 ghcr.io/starksood/fireweed-guard:latest
+# or run STIX export:
+docker run --rm --entrypoint fireweed-guard-stix ghcr.io/starksood/fireweed-guard:latest --demo
+```
+
 ## Test
 
 ```bash
