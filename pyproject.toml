@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fireweed-guard"
+version = "0.1.0"
+description = "Drop-in anti-poisoning middleware & MCP server for RAG pipelines: mirror-flood clustering, dual-verifier disagreement escalation, and byte-offset contradiction receipts."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sanyam Sood" }]
+keywords = ["rag", "mcp", "security", "corpus-poisoning", "deduplication", "nli", "provenance", "trust-and-safety"]
+dependencies = []
+
+[project.optional-dependencies]
+nli = ["torch>=2.0", "transformers>=4.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+fireweed-guard-mcp = "fireweed_guard.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/Starksood/fireweed-guard"
+Benchmark = "https://github.com/Starksood/rag-poisoning-eval"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fireweed_guard"]
