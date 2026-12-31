@@ -60,6 +60,17 @@ fireweed-guard-stix --demo --output stix_bundle.json
 fireweed-guard-stix --input escalated.jsonl --audit triage_audit.jsonl --output stix_bundle.json
 ```
 
+## Transparent Local LLM Proxy (Zero `@fireweed` Calls)
+
+Sits silently between any OpenAI-compatible client and **LM Studio** — **zero MCP tool-schema tokens injected**, ideal for small `1.5B–7B` local models on 8 GB RAM:
+
+```bash
+fireweed-guard-proxy --upstream http://127.0.0.1:1234 --port 1235
+# Point your client at http://127.0.0.1:1235/v1
+```
+
+Automatically drops heavy `image_url` payloads from older turns (keeping only the latest user image), maintains a compact JSONL ledger of grounded session facts/numbers across sliding-window truncation, and warns on ungrounded multi-digit/dollar numbers in non-streaming replies.
+
 ## Docker (GitHub Container Registry)
 
 Published automatically to `ghcr.io/starksood/fireweed-guard`:
